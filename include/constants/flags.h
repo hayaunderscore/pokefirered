@@ -1384,7 +1384,7 @@
 #define FLAG_SYS_FORCE_LOAD_OFFSCREEN_OBJECT                        (SYS_FLAGS + 0x32)
 #define FLAG_SYS_ENABLE_HIDDEN_TYPES                                (SYS_FLAGS + 0x33)
 #define FLAG_SYS_NOT_SOMEONES_PC                                    (SYS_FLAGS + 0x34)
-#define FLAG_0x835                                                  (SYS_FLAGS + 0x35)
+#define FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT                      (SYS_FLAGS + 0x35)
 #define FLAG_0x836                                                  (SYS_FLAGS + 0x36)
 #define FLAG_SYS_RESET_RTC_ENABLE                                   (SYS_FLAGS + 0x37)
 #define FLAG_0x838                                                  (SYS_FLAGS + 0x38) // Set, never read

@@ -78,6 +78,9 @@ static const struct MoveMenuInfoIcon sMenuInfoIcons[] =
     [MENU_TYPE_WATER_Q] = { 32, 12, 0x100 },
     [MENU_TYPE_ELEC_Q] =  { 32, 12, 0x100 + 0x4 },
     [MENU_TYPE_FLYNG_Q] = { 32, 12, 0x100 + 0x8 },
+    [MENU_INFO_ICON_PHYSICAL]  = { 24, 12, 0x120 },
+    [MENU_INFO_ICON_SPECIAL]   = { 24, 12, 0x120 + 0x4 },
+    [MENU_INFO_ICON_STATUS]    = { 24, 12, 0x120 + 0x8 },
 };
 
 static void ListMenuDummyTask(u8 taskId)

@@ -3,6 +3,8 @@
 
 #include <limits.h>
 #include "constants/global.h"
+#include "constants/flags.h"
+#include "event_data.h"
 #include "global.h"
 #include "constants/battle.h"
 #include "constants/battle_script_commands.h"
@@ -510,8 +512,9 @@ extern struct BattleStruct *gBattleStruct;
         typeArg = gBattleMoves[move].type;                            \
 }
 
-#define IS_TYPE_PHYSICAL(moveType)(moveType < TYPE_MYSTERY)
-#define IS_TYPE_SPECIAL(moveType)(moveType > TYPE_MYSTERY)
+#define IS_MOVE_PHYSICAL(move) (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT) ? (gBattleMoves[move].category == MOVE_CATEGORY_PHYSICAL) : (gBattleMoves[move].type < TYPE_MYSTERY))
+#define IS_MOVE_SPECIAL(move) (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT) ? (gBattleMoves[move].category == MOVE_CATEGORY_SPECIAL) : (gBattleMoves[move].type > TYPE_MYSTERY))
+#define IS_MOVE_STATUS(move) (gBattleMoves[move].category == MOVE_CATEGORY_STATUS)
 
 #define TARGET_TURN_DAMAGED ((gSpecialStatuses[gBattlerTarget].physicalDmg != 0 || gSpecialStatuses[gBattlerTarget].specialDmg != 0))
 

@@ -1,3 +1,4 @@
+#include "constants/flags.h"
 #include "global.h"
 #include "gflib.h"
 #include "pokemon.h"
@@ -2856,6 +2857,8 @@ static void PokeSum_PrintExpPoints_NextLv(void)
 
 static void PokeSum_PrintSelectedMoveStats(void)
 {
+	u8 moveCategory;
+	
     if (sMoveSelectionCursorPos < 5)
     {
         if (sMonSummaryScreen->mode != PSS_MODE_SELECT_MOVE && sMoveSelectionCursorPos == 4)
@@ -2876,6 +2879,24 @@ static void PokeSum_PrintSelectedMoveStats(void)
                                      0, 0,
                                      sLevelNickTextColors[0], TEXT_SKIP_DRAW,
                                      gMoveDescriptionPointers[sMonSummaryScreen->moveIds[sMoveSelectionCursorPos] - 1]);
+
+        if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+        {
+	       	moveCategory = gBattleMoves[sMonSummaryScreen->moveIds[sMoveSelectionCursorPos]].category;
+
+	        switch (moveCategory)
+	        {
+	        case MOVE_CATEGORY_PHYSICAL:
+	        	BlitMenuInfoIcon(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], MENU_INFO_ICON_PHYSICAL, 88, 1);
+	         	break;
+	        case MOVE_CATEGORY_SPECIAL:
+	       		BlitMenuInfoIcon(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], MENU_INFO_ICON_SPECIAL, 88, 1);
+	        	break;
+	        case MOVE_CATEGORY_STATUS:
+		       	BlitMenuInfoIcon(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], MENU_INFO_ICON_STATUS, 88, 1);
+		       	break;
+	        }
+        }
     }
 }
 
