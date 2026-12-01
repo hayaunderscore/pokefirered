@@ -81,6 +81,9 @@ static const struct MoveMenuInfoIcon sMenuInfoIcons[] =
     [MENU_INFO_ICON_PHYSICAL]  = { 24, 12, 0x120 },
     [MENU_INFO_ICON_SPECIAL]   = { 24, 12, 0x120 + 0x4 },
     [MENU_INFO_ICON_STATUS]    = { 24, 12, 0x120 + 0x8 },
+    [MENU_MOVE_ICON_PHYSICAL]  = { 12, 12, 0x140 },
+    [MENU_MOVE_ICON_SPECIAL]   = { 12, 12, 0x140 + 0x2 },
+    [MENU_MOVE_ICON_STATUS]    = { 12, 12, 0x140 + 0x4 },
 };
 
 static void ListMenuDummyTask(u8 taskId)

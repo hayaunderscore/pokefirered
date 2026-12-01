@@ -1,3 +1,6 @@
+#include "constants/battle.h"
+#include "constants/flags.h"
+#include "event_data.h"
 #include "global.h"
 #include "gflib.h"
 #include "data.h"
@@ -5,8 +8,10 @@
 #include "item_menu.h"
 #include "link.h"
 #include "m4a.h"
+#include "menu.h"
 #include "party_menu.h"
 #include "pokeball.h"
+#include "pokemon.h"
 #include "strings.h"
 #include "pokemon_special_anim.h"
 #include "task.h"
@@ -24,6 +29,7 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
+#include "window.h"
 
 static void PlayerHandleGetMonData(void);
 static void PlayerHandleSetMonData(void);
@@ -86,6 +92,7 @@ static void PlayerCmdEnd(void);
 static void PlayerBufferRunCommand(void);
 static void HandleInputChooseTarget(void);
 static void MoveSelectionDisplayPpNumber(void);
+static void MoveSelectionDisplaySplitIcon(void);
 static void MoveSelectionDisplayPpString(void);
 static void MoveSelectionDisplayMoveType(void);
 static void MoveSelectionDisplayMoveNames(void);
@@ -527,6 +534,8 @@ void HandleInputChooseMove(void)
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
             MoveSelectionDisplayPpNumber();
+            if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+            	MoveSelectionDisplaySplitIcon();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
         }
@@ -541,6 +550,8 @@ void HandleInputChooseMove(void)
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
             MoveSelectionDisplayPpNumber();
+            if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+            	MoveSelectionDisplaySplitIcon();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
         }
@@ -554,6 +565,8 @@ void HandleInputChooseMove(void)
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
             MoveSelectionDisplayPpNumber();
+            if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+            	MoveSelectionDisplaySplitIcon();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
         }
@@ -568,6 +581,8 @@ void HandleInputChooseMove(void)
             PlaySE(SE_SELECT);
             MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
             MoveSelectionDisplayPpNumber();
+            if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+            	MoveSelectionDisplaySplitIcon();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
         }
@@ -723,6 +738,8 @@ static void HandleMoveSwitching(void)
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
         MoveSelectionDisplayPpString();
         MoveSelectionDisplayPpNumber();
+        if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+        	MoveSelectionDisplaySplitIcon();
         MoveSelectionDisplayMoveType();
     }
     if (JOY_NEW(B_BUTTON))
@@ -736,6 +753,8 @@ static void HandleMoveSwitching(void)
             gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         MoveSelectionDisplayPpString();
         MoveSelectionDisplayPpNumber();
+        if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+        	MoveSelectionDisplaySplitIcon();
         MoveSelectionDisplayMoveType();
     }
     if (JOY_NEW(DPAD_LEFT))
@@ -1413,6 +1432,18 @@ static void MoveSelectionDisplayPpNumber(void)
     *txtPtr = CHAR_SLASH;
     ConvertIntToDecimalStringN(++txtPtr, moveInfo->maxPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+}
+
+static void MoveSelectionDisplaySplitIcon(void)
+{
+	struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+    u16 move = moveInfo->moves[gMoveSelectionCursor[gActiveBattler]];
+
+    ListMenuLoadStdPalAt(BG_PLTT_ID(10), 1);
+    FillWindowPixelBuffer(B_WIN_PSS_ICON, PIXEL_FILL(15));
+    BlitMenuInfoIcon(B_WIN_PSS_ICON, MENU_MOVE_ICON_PHYSICAL + gBattleMoves[move].category, 0, 3);
+    PutWindowTilemap(B_WIN_PSS_ICON);
+    CopyWindowToVram(B_WIN_PSS_ICON, COPYWIN_GFX);
 }
 
 static const u8 sText_QuestionMark[] = _("?");
@@ -2468,6 +2499,8 @@ void InitMoveSelectionsVarsAndStrings(void)
     MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);
     MoveSelectionDisplayPpString();
     MoveSelectionDisplayPpNumber();
+    if (FlagGet(FLAG_SYS_ENABLE_PHYSICAL_SPECIAL_SPLIT))
+    	MoveSelectionDisplaySplitIcon();
     MoveSelectionDisplayMoveType();
 }
 
