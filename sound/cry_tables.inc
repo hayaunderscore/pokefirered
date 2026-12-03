@@ -398,6 +398,10 @@ gCryTable::
 	cry Cry_Togedemaru
 	cry Cry_Nihilego
 	cry Cry_Mewthree
+	cry Cry_Arbok3
+	cry Cry_Anthrax
+	cry Cry_Lilliby
+	cry Cry_Stelledian
 	cry Cry_Unown_King
 
 	.align 2
@@ -800,4 +804,8 @@ gCryTable_Reverse::
 	cry_reverse Cry_Togedemaru
 	cry_reverse Cry_Nihilego
 	cry_reverse Cry_Mewthree
+	cry_reverse Cry_Arbok3
+	cry_reverse Cry_Anthrax
+	cry_reverse Cry_Lilliby
+	cry_reverse Cry_Stelledian
 	cry_reverse Cry_Unown_King

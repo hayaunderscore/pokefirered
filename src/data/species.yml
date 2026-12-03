@@ -16213,7 +16213,7 @@ SPECIES_OLD_UNOWN_O:
     shinyPalette: gMonShinyPalette_DoubleQuestionMark
     icon: gMonIcon_QuestionMark
     iconPalette: 0
-SPECIES_OLD_UNOWN_P:
+SPECIES_ARBOK3:
     name: "?"
     back:
         size:
@@ -16231,7 +16231,7 @@ SPECIES_OLD_UNOWN_P:
     shinyPalette: gMonShinyPalette_DoubleQuestionMark
     icon: gMonIcon_QuestionMark
     iconPalette: 0
-SPECIES_OLD_UNOWN_Q:
+SPECIES_ANTHRAX:
     name: "?"
     back:
         size:
@@ -16249,7 +16249,7 @@ SPECIES_OLD_UNOWN_Q:
     shinyPalette: gMonShinyPalette_DoubleQuestionMark
     icon: gMonIcon_QuestionMark
     iconPalette: 0
-SPECIES_OLD_UNOWN_R:
+SPECIES_LILLIBY:
     name: "?"
     back:
         size:
@@ -16267,7 +16267,7 @@ SPECIES_OLD_UNOWN_R:
     shinyPalette: gMonShinyPalette_DoubleQuestionMark
     icon: gMonIcon_QuestionMark
     iconPalette: 0
-SPECIES_OLD_UNOWN_S:
+SPECIES_STELLEDIAN:
     name: "?"
     back:
         size:

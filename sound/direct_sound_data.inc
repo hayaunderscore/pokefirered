@@ -1915,6 +1915,22 @@ Cry_Mewthree::
 	.incbin "sound/direct_sound_samples/cries/mewthree.bin"
 
 	.align 2
+Cry_Arbok3::
+	.incbin "sound/direct_sound_samples/cries/arbok3.bin"
+
+	.align 2
+Cry_Anthrax::
+	.incbin "sound/direct_sound_samples/cries/anthrax.bin"
+
+	.align 2
+Cry_Lilliby::
+	.incbin "sound/direct_sound_samples/cries/lilliby.bin"
+
+	.align 2
+Cry_Stelledian::
+	.incbin "sound/direct_sound_samples/cries/stelledian.bin"
+
+	.align 2
 Cry_Unown_King::
 	.incbin "sound/direct_sound_samples/cries/unown_king.bin"
 

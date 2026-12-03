@@ -2800,6 +2800,34 @@ const u32 gMonShinyPalette_Mewthree[] = INCGFX_U32("graphics/pokemon/mewthree/sh
 const u8 gMonIcon_Mewthree[] = INCGFX_U8("graphics/pokemon/mewthree/icon.png", ".4bpp");
 const u8 gMonFootprint_Mewthree[] = INCGFX_U8("graphics/pokemon/mewthree/footprint.png", ".1bpp");
 
+const u32 gMonFrontPic_Arbok3[] = INCGFX_U32("graphics/pokemon/arbok3/front.png", ".4bpp.lz");
+const u32 gMonPalette_Arbok3[] = INCGFX_U32("graphics/pokemon/arbok3/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_Arbok3[] = INCGFX_U32("graphics/pokemon/arbok3/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_Arbok3[] = INCGFX_U32("graphics/pokemon/arbok3/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Arbok3[] = INCGFX_U8("graphics/pokemon/arbok3/icon.png", ".4bpp");
+const u8 gMonFootprint_Arbok3[] = INCGFX_U8("graphics/pokemon/arbok3/footprint.png", ".1bpp");
+
+const u32 gMonFrontPic_Anthrax[] = INCGFX_U32("graphics/pokemon/anthrax/front.png", ".4bpp.lz");
+const u32 gMonPalette_Anthrax[] = INCGFX_U32("graphics/pokemon/anthrax/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_Anthrax[] = INCGFX_U32("graphics/pokemon/anthrax/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_Anthrax[] = INCGFX_U32("graphics/pokemon/anthrax/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Anthrax[] = INCGFX_U8("graphics/pokemon/anthrax/icon.png", ".4bpp");
+const u8 gMonFootprint_Anthrax[] = INCGFX_U8("graphics/pokemon/anthrax/footprint.png", ".1bpp");
+
+const u32 gMonFrontPic_Lilliby[] = INCGFX_U32("graphics/pokemon/lilliby/front.png", ".4bpp.lz");
+const u32 gMonPalette_Lilliby[] = INCGFX_U32("graphics/pokemon/lilliby/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_Lilliby[] = INCGFX_U32("graphics/pokemon/lilliby/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_Lilliby[] = INCGFX_U32("graphics/pokemon/lilliby/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Lilliby[] = INCGFX_U8("graphics/pokemon/lilliby/icon.png", ".4bpp");
+const u8 gMonFootprint_Lilliby[] = INCGFX_U8("graphics/pokemon/lilliby/footprint.png", ".1bpp");
+
+const u32 gMonFrontPic_Stelledian[] = INCGFX_U32("graphics/pokemon/stelledian/front.png", ".4bpp.lz");
+const u32 gMonPalette_Stelledian[] = INCGFX_U32("graphics/pokemon/stelledian/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_Stelledian[] = INCGFX_U32("graphics/pokemon/stelledian/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_Stelledian[] = INCGFX_U32("graphics/pokemon/stelledian/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Stelledian[] = INCGFX_U8("graphics/pokemon/stelledian/icon.png", ".4bpp");
+const u8 gMonFootprint_Stelledian[] = INCGFX_U8("graphics/pokemon/stelledian/footprint.png", ".1bpp");
+
 const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/front.png", ".4bpp.lz");
 const u32 gMonPalette_Egg[] = INCGFX_U32("graphics/pokemon/egg/normal.pal", ".gbapal.lz");
 

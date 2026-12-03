@@ -2414,6 +2414,35 @@ extern const u32 gMonBackPic_Mewthree[];
 extern const u32 gMonShinyPalette_Mewthree[];
 extern const u8 gMonIcon_Mewthree[];
 extern const u8 gMonFootprint_Mewthree[];
+
+extern const u32 gMonFrontPic_Arbok3[];
+extern const u32 gMonPalette_Arbok3[];
+extern const u32 gMonBackPic_Arbok3[];
+extern const u32 gMonShinyPalette_Arbok3[];
+extern const u8 gMonIcon_Arbok3[];
+extern const u8 gMonFootprint_Arbok3[];
+
+extern const u32 gMonFrontPic_Anthrax[];
+extern const u32 gMonPalette_Anthrax[];
+extern const u32 gMonBackPic_Anthrax[];
+extern const u32 gMonShinyPalette_Anthrax[];
+extern const u8 gMonIcon_Anthrax[];
+extern const u8 gMonFootprint_Anthrax[];
+
+extern const u32 gMonFrontPic_Lilliby[];
+extern const u32 gMonPalette_Lilliby[];
+extern const u32 gMonBackPic_Lilliby[];
+extern const u32 gMonShinyPalette_Lilliby[];
+extern const u8 gMonIcon_Lilliby[];
+extern const u8 gMonFootprint_Lilliby[];
+
+extern const u32 gMonFrontPic_Stelledian[];
+extern const u32 gMonPalette_Stelledian[];
+extern const u32 gMonBackPic_Stelledian[];
+extern const u32 gMonShinyPalette_Stelledian[];
+extern const u8 gMonIcon_Stelledian[];
+extern const u8 gMonFootprint_Stelledian[];
+
 extern const u32 gMonFrontPic_Egg[];
 extern const u32 gMonPalette_Egg[];
 extern const u8 gMonIcon_Egg[];
