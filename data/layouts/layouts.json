@@ -2441,7 +2441,7 @@
       "id": "LAYOUT_ROUTE22_NORTH_ENTRANCE",
       "name": "Route22_NorthEntrance_Layout",
       "width": 26,
-      "height": 12,
+      "height": 20,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",

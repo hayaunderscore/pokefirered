@@ -2,7 +2,7 @@
   "id": "MAP_ROUTE22_NORTH_ENTRANCE",
   "name": "Route22_NorthEntrance",
   "layout": "LAYOUT_ROUTE22_NORTH_ENTRANCE",
-  "music": "MUS_VIRIDIAN_FOREST",
+  "music": "MUS_INDIGO_PLATEAU_LEAGUE",
   "region_map_section": "MAPSEC_ROUTE_22",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -27,6 +27,63 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route22_NorthEntrance_EventScript_BoulderBadgeGuard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ROUTE28_GUARD",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 3,
+      "y": 17,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route22_NorthEntrance_EventScript_E4GuardInteract",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route22_NorthEntrance_EventScript_JohtoGuard1",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 2,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route22_NorthEntrance_EventScript_JohtoGuard2",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route22_NorthEntrance_EventScript_JohtoGuard3",
       "flag": "0"
     }
   ],
@@ -61,7 +118,7 @@
     },
     {
       "x": 1,
-      "y": 7,
+      "y": 18,
       "elevation": 0,
       "dest_map": "MAP_ROUTE28",
       "dest_warp_id": "0"
@@ -76,6 +133,24 @@
       "var": "VAR_MAP_SCENE_ROUTE23",
       "var_value": "0",
       "script": "Route22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 18,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Route22_NorthEntrance_EventScript_E4GuardTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Route22_NorthEntrance_EventScript_E4GuardTrigger"
     }
   ],
   "bg_events": []

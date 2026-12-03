@@ -1993,3 +1993,11 @@ DirectSoundWaveData_sc88pro_romantic_tp_60::
 	.align 2
 DirectSoundWaveData_sc88pro_romantic_tp_72::
 	.incbin "sound/direct_sound_samples/sc88pro_romantic_tp_72.bin"
+
+	.align 2
+DirectSoundWaveData_viola::
+	.incbin "sound/direct_sound_samples/viola.bin"
+
+	.align 2
+DirectSoundWaveData_cello::
+	.incbin "sound/direct_sound_samples/cello.bin"

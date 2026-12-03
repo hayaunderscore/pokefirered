@@ -632,10 +632,16 @@ enum {
 // Task data from CycleEvolutionMonSprite
 #define tEvoStopped data[8]
 
+static const bool8 sMistStoneEvo[NUM_SPECIES] = {
+	[SPECIES_RAINER] 		= TRUE,
+	[SPECIES_SAPUSAUR] 		= TRUE,
+	[SPECIES_CHARCOLT]		= TRUE,
+};
+
 static bool32 IsMistStoneEvolution(u8 taskId) 
 {
 	// This will be expanded upon later.
-	return gTasks[taskId].tPostEvoSpecies == SPECIES_RAINER;
+	return sMistStoneEvo[gTasks[taskId].tPostEvoSpecies];
 }
 
 static void Task_EvolutionScene(u8 taskId)

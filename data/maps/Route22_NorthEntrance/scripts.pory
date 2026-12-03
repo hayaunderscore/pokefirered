@@ -18,3 +18,146 @@ Route22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger::
 	goto Route23_EventScript_BadgeGuardTrigger
 	end
 `
+
+const VAR_USED_TRIGGER = VAR_TEMP_1
+
+script Route22_NorthEntrance_EventScript_E4Guard {
+	textcolor(NPC_TEXT_COLOR_MALE)
+	if (flag(FLAG_TANOBY_PUZZLE_HO_OH)) {
+		// How did you get here bruh
+		if (var(VAR_USED_TRIGGER) == value(1))
+		{
+			msgbox("This exit leads to-
+					wait.")
+			closemessage
+			applymovement(LOCALID_PLAYER, moves(
+				walk_in_place_fast_up
+			))
+			waitmovement
+		}
+		msgbox("Wait a minute\.
+				Aren't you a rookie TRAINER?
+
+				How'd you get it from the other
+				side?
+				
+				\. \. \. \.
+				
+				A hole in the TANOBY CHAMBERS.
+				Sure. I'll believe that.
+				
+				I guess I could trust you could
+				handle the things ahead.")
+		closemessage
+		applymovement(VAR_LAST_TALKED, moves(
+			face_original_direction
+		))
+		waitmovement
+		setvar(VAR_USED_TRIGGER, 2)
+		return
+	}
+	if (!flag(FLAG_HIDE_CERULEAN_CAVE_GUARD)) {
+		msgbox("This exit leads to ROUTE 28,
+				home of the elusive MT. SILVER.
+				
+				Horribly strong POKéMON live inside
+				there.
+				
+				It takes a very special TRAINER to
+				be allowed past this point.
+				
+				You'd have to be strong enough to
+				become the POKéMON LEAGUE
+				champion for starters.
+				
+				And, you would have to have
+				made a great achievement.")
+		closemessage
+		applymovement(VAR_LAST_TALKED, moves(
+			face_original_direction
+		))
+		waitmovement
+		return
+	}
+	msgbox("This exit leads to ROUTE 28,
+			home of the elusive MT. SILVER.
+			
+			It would seem you are strong enough
+			to deal with the things ahead.
+			Go on through.")
+	closemessage
+	applymovement(VAR_LAST_TALKED, moves(
+		face_original_direction
+	))
+	waitmovement
+	return
+}
+
+script Route22_NorthEntrance_EventScript_E4GuardInteract {
+	lockall
+	faceplayer
+	call(Route22_NorthEntrance_EventScript_E4Guard)
+	releaseall
+	end
+}
+
+script Route22_NorthEntrance_EventScript_E4GuardTrigger {
+	if (flag(FLAG_HIDE_CERULEAN_CAVE_GUARD)) {
+		return
+	}
+	if (var(VAR_USED_TRIGGER) == value(2)) {
+		return
+	}
+	setvar(VAR_USED_TRIGGER, 1)
+	setvar(VAR_LAST_TALKED, LOCALID_ROUTE28_GUARD)
+	lockall
+	applymovement(VAR_LAST_TALKED, moves(
+		walk_in_place_fast_down
+	))
+	waitmovement
+	call(Route22_NorthEntrance_EventScript_E4Guard)
+	applymovement(LOCALID_PLAYER, moves(
+		walk_right
+	))
+	waitmovement
+	releaseall
+	setvar(VAR_USED_TRIGGER, 0)
+	end
+}
+
+script Route22_NorthEntrance_EventScript_JohtoGuard1 {
+	lock
+	msgbox("Honestly, who would've expected
+			this to happen\.
+			
+			The road to JOHTO is closed.
+			Again.
+			
+			Sigh\.")
+	release
+	end
+}
+
+script Route22_NorthEntrance_EventScript_JohtoGuard2 {
+	lock
+	faceplayer
+	msgbox("Hey, how's it going?
+			We're working on something here.
+			
+			You seem a bit too young for
+			JOHTO anyway\.")
+	release
+	end
+}
+
+script Route22_NorthEntrance_EventScript_JohtoGuard3 {
+	lock
+	faceplayer
+	msgbox("How many times does this route
+			close per year?
+			
+			It's like they don't want any
+			visitors from here\.")
+	release
+	end
+}
