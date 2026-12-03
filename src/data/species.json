@@ -15978,10 +15978,10 @@
 	"SPECIES_ARBOK3": {
 		"name": "{DOWN_ARROW}ºWGºd%%3",
 		"baseHP": 60,
-		"baseAttack": 85,
+		"baseAttack": 100,
 		"baseDefense": 69,
-		"baseSpeed": 80,
-		"baseSpAttack": 65,
+		"baseSpeed": 95,
+		"baseSpAttack": 105,
 		"baseSpDefense": 79,
 		"types": ["TYPE_POISON", "TYPE_FAIRY"],
 		"catchRate": 90,
