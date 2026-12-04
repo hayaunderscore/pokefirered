@@ -1860,6 +1860,10 @@ static const struct SpriteFrameImage sPicTable_OldLabText[] = {
     overworld_frame(gObjectEventPic_OldLabText, 2, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_CorruptedSailor[] = {
+    overworld_frame(gObjectEventPic_CorruptedSailor, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_GreenAlt[] = {
     overworld_frame(gObjectEventPic_GreenAlt, 2, 4, 0),
     overworld_frame(gObjectEventPic_GreenAlt, 2, 4, 1),

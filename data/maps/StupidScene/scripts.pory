@@ -1,0 +1,169 @@
+mapscripts StupidScene_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: StupidScene_OnTransition
+}
+
+script StupidScene_OnTransition {
+    setflag(FLAG_TEMP_1)
+    setflag(FLAG_TEMP_2)
+}
+
+script StupidScene_EventScript_HiSailor {
+    lock
+    setvar(VAR_0x8004, 0)
+    setvar(VAR_0x8005, 3)
+    setvar(VAR_0x8006, 90)
+    setvar(VAR_0x8007, 2)
+    special(ShakeScreen)
+    playse(SE_M_EARTHQUAKE)
+    waitse
+    fadescreenspeed(FADE_TO_WHITE, 2)
+    playse(SE_M_DIVE)
+    delay(66)
+    waitse
+    textcolor(NPC_TEXT_COLOR_MALE)
+    msgbox("Huff\. puff\.
+
+            You're a real piece of work, you
+            know that?")
+    closemessage
+    delay(66)
+    addobject(LOCALID_NEPTUNE_SAILOR)
+    fadescreenspeed(FADE_FROM_WHITE, 2)
+    msgbox("Huff\. puff\.
+
+            {PLAYER}\.
+            {PLAYER} was your name, wasn't it?
+
+            You don't recognize me like this,
+            do you?
+
+            You probably didn't even pay me any
+            mind. Just another thing to remove.
+
+            I've tried so hard\. so hard to get
+            someone, anyone, to see you for
+            the monster you really are.
+
+            I had a feeling your little friends
+            would somehow find a way to get
+            you where you need to be to avoid
+            all consequences. Because that's
+            all that ever happens with you.
+
+            But that's the thing.
+
+            The veil between worlds is at its
+            thinnest here. You were always
+            going to come down here.
+
+            So it's a real shame that that goes
+            both ways, huh?
+
+            That was your second mistake.
+
+            Your first was getting on my bad
+            side.
+
+            Huff\. puff\.
+
+            Even still, the ABYSS\. its essence
+            is burning into me, warping and
+            contorting me further and further\.
+
+            AUGH!
+
+            It's trying, trying so hard to prey
+            upon my very existence\.
+            but I won't let it.
+
+            Huff\. puff\.
+
+            Every second, the burning cuts ever
+            deeper, and I feel like I'm
+            breaking my own bones just to move\.
+
+            But my hatred\.
+
+            My HATRED\.
+
+            For this broken world\.
+
+            For letting you exist\.
+
+            For letting you do all that you've
+            done, and all you'll do\.
+
+            Huff\.
+
+            I feel\.
+
+            I feel more alive than ever.
+
+            Now\.
+
+            Will. You. Just. DIE ALREADY?")
+    closemessage
+    delay(60)
+    playbgm(MUS_ENCOUNTER_GIRL, FALSE)
+    delay(30)
+    applymovement(LOCALID_NEPTUNE_SAILOR, moves(
+        emote_question_mark
+    ))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(
+        emote_question_mark
+        delay_16
+        face_left
+        delay_16
+        face_right
+        delay_16
+        face_up
+    ))
+    waitmovement(0)
+    delay(60)
+    addobject(LOCALID_NEPTUNE_LASS)
+    playse(SE_M_DIVE)
+    applymovement(LOCALID_NEPTUNE_LASS, moves(
+        jump_down
+        delay_16
+    ))
+    waitmovement(0)
+    waitse
+    playse(SE_PIN)
+    applymovement(LOCALID_NEPTUNE_SAILOR, moves(
+        emote_double_exclamation_mark
+    ))
+    applymovement(LOCALID_PLAYER, moves(
+        emote_double_exclamation_mark
+    ))
+    waitmovement(0)
+    waitse
+    delay(60)
+    applymovement(LOCALID_NEPTUNE_LASS, moves(
+        walk_slow_down
+        face_down
+        delay_16 * 2
+    ))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(
+        walk_in_place_fast_left
+    ))
+    applymovement(LOCALID_NEPTUNE_LASS, moves(
+        walk_in_place_fast_right
+        delay_16
+    ))
+    waitmovement(0)
+    delay(30)
+    textcolor(NPC_TEXT_COLOR_FEMALE)
+    msgbox("Finally\.{PAUSE 30} huff\.{PAUSE 30}
+            caught you\.{PAUSE 30} puff\.
+    
+            Don't\.{PAUSE 30} huff\.{PAUSE 30}
+            Look\.{PAUSE 30} puff\.
+            
+            At\.{PAUSE 30} huff\.{PAUSE 30}
+            Me!")
+    trainerbattle_no_intro(TRAINER_LASS_ELLA, "God dangit!")
+    release
+    end
+}

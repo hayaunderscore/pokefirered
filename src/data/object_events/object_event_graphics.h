@@ -201,6 +201,7 @@ const u16 gObjectEventPic_Serena[] = INCGFX_U16("graphics/object_events/pics/peo
 const u16 gObjectEventPic_Bret[] = INCGFX_U16("graphics/object_events/pics/people/bret.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Amber[] = INCGFX_U16("graphics/object_events/pics/people/amber.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldLabText[] = INCGFX_U16("graphics/object_events/pics/misc/old_lab_text.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_CorruptedSailor[] = INCGFX_U16("graphics/object_events/pics/people/corrupted_sailor.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_GreenAlt[] = INCGFX_U16("graphics/object_events/pics/people/green_alt.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Nihilego[] = INCGFX_U16("graphics/object_events/pics/pokemon/nihilego.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_JohtoMom[] = INCGFX_U16("graphics/object_events/pics/people/johto_mom.png", ".4bpp", "-mwidth 2 -mheight 4");

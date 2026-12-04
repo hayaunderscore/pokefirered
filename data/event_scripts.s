@@ -1534,3 +1534,6 @@ Text_MonCryScript::
 
 	.include "data/maps/PokemonTechNew_BasementPseudoGym/scripts.inc"
 	.include "data/maps/PokemonTechNew_BasementPseudoGym/text.inc"
+
+	.include "data/maps/StupidScene/scripts.inc"
+	.include "data/maps/StupidScene/text.inc"

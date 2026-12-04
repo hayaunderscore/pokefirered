@@ -5064,6 +5064,18 @@
       "secondary_tileset": "gTileset_PalletTown",
       "border_filepath": "data/layouts/StupidFuckingCeliaLedgeThatIHateSoMuch/border.bin",
       "blockdata_filepath": "data/layouts/StupidFuckingCeliaLedgeThatIHateSoMuch/map.bin"
+    },
+    {
+      "id": "LAYOUT_STUPID_SCENE",
+      "name": "StupidScene_Layout",
+      "width": 11,
+      "height": 27,
+      "border_width": 1,
+      "border_height": 1,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeafoamIslands",
+      "border_filepath": "data/layouts/StupidScene/border.bin",
+      "blockdata_filepath": "data/layouts/StupidScene/map.bin"
     }
   ]
 }

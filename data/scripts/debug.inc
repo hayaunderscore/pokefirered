@@ -259,6 +259,7 @@ Debug_EventScript_Script_6::
 	end
 
 Debug_EventScript_Script_7::
+	warp MAP_STUPID_SCENE, 0
 	end
 
 Debug_EventScript_Script_8::

@@ -70,7 +70,8 @@
     "DeepRuins_FinalHallway",
     "WaitingRoom_Bridge",
     "CaveOfCalm",
-    "NihilegoEncounter"
+    "NihilegoEncounter",
+    "StupidScene"
   ],
   "gMapGroup_Dungeons": [
     "ViridianForest",
