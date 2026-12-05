@@ -168,6 +168,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenAlt;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nihilego;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMom;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cara;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Molly;
 
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
@@ -341,4 +342,5 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_JOHTO_MOM]                = &gObjectEventGraphicsInfo_JohtoMom,
     [OBJ_EVENT_GFX_CARA]                     = &gObjectEventGraphicsInfo_Cara,
     [OBJ_EVENT_GFX_CORRUPTED_SAILOR]         = &gObjectEventGraphicsInfo_CorruptedSailor,
+    [OBJ_EVENT_GFX_MOLLY]                    = &gObjectEventGraphicsInfo_Molly,
 };
