@@ -291,8 +291,8 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: ELLA
 Class: Lass
 Pic: Lass
-Gender: Male
-Music: Male
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Check Bad Move
 
@@ -962,3 +962,28 @@ Quiet Nature
 - Surf
 - Earthquake
 - Mirror Coat
+
+=== TRAINER_LASS_CELIA ===
+Name: CELIA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+Clefairy
+Level: 1
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Metronome
+- Metronome
+- Metronome
+- Metronome
+
+CLEFABLE (Anthrax)
+Level: 100
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Rapture
+- Rapture
+- Rapture
+- Rapture

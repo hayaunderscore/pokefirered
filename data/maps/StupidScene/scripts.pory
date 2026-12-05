@@ -163,7 +163,7 @@ script StupidScene_EventScript_HiSailor {
             
             At\.{PAUSE 30} huff\.{PAUSE 30}
             Me!")
-    trainerbattle_no_intro(TRAINER_LASS_ELLA, "God dangit!")
+    trainerbattle_no_intro(TRAINER_LASS_CELIA, "God dangit!")
     release
     end
 }

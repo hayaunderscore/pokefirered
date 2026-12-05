@@ -10250,7 +10250,7 @@ Move_RAPTURE:
 	delay 255
 	invisible ANIM_TARGET
 	playsewithpan SE_M_WING_ATTACK, SOUND_PAN_TARGET
-	createsprite gRaptureUpSpriteTemplate, ANIM_ATK_PARTNER, 2, 101, 65498, 13, 336
+	createsprite gRaptureUpSpriteTemplate, ANIM_TARGET, 2, 0, 0, 13, 336
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	createvisualtask SoundTask_PlaySE1WithPanning, 5, SE_M_HYPER_BEAM, SOUND_PAN_TARGET
 	waitforvisualfinish

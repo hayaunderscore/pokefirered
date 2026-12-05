@@ -8,6 +8,7 @@
 static void AnimEllipticalGust(struct Sprite *sprite);
 static void AnimGustToTarget(struct Sprite *sprite);
 static void AnimAirWaveCrescent(struct Sprite *sprite);
+static void AnimRaptureBallUp(struct Sprite *sprite);
 static void AnimFlyBallUp(struct Sprite *sprite);
 static void AnimFlyBallAttack(struct Sprite *sprite);
 static void AnimFallingFeather(struct Sprite *sprite);
@@ -145,7 +146,7 @@ const struct SpriteTemplate gRaptureUpSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimRaptureBallUp,
 };
 
 const struct SpriteTemplate gFlyBallAttackSpriteTemplate =
@@ -485,6 +486,15 @@ static void AnimAirWaveCrescent(struct Sprite *sprite)
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     SeekSpriteAnim(sprite, gBattleAnimArgs[5]);
+}
+
+static void AnimRaptureBallUp(struct Sprite *sprite)
+{
+    InitSpritePosToAnimTarget(sprite, TRUE);
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[1] = gBattleAnimArgs[3];
+    sprite->callback = AnimFlyBallUp_Step;
+    gSprites[GetAnimBattlerSpriteId(ANIM_TARGET)].invisible = TRUE;
 }
 
 static void AnimFlyBallUp(struct Sprite *sprite)
