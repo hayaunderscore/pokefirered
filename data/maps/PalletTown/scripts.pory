@@ -516,7 +516,7 @@ script PalletTown_EventScript_CandyJar {
 	msgbox("THAT JAR RIGHT THERE IS ENDLESS.
 			NOTHING CAN STOP IT.
 
-			OH YEAH, I'LL TAKE THE 999
+			OH YEAH, I'LL TAKE THE 99
 			CANDIES YOU GOT THERE.
 			IT GIVES HEFTY MONEY.
 
@@ -524,16 +524,7 @@ script PalletTown_EventScript_CandyJar {
 			MONEY BY YOURSELF!")
 	textcolor(NPC_TEXT_COLOR_NEUTRAL)
 	// you can't batch remove every item you have...
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
-	removeitem(ITEM_RARE_CANDY, 255)
+	removeitem(ITEM_RARE_CANDY, 99)
 	playfanfare(MUS_TOO_BAD)
 	message("The random lady took all
 			of your RARE CANDY(s)\.")

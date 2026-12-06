@@ -657,3 +657,184 @@ PewterCity_Movement_WalkInPlaceLeft::
 	walk_in_place_left
 	step_end
 `
+
+const VAR_AIDE_TRIGGER = VAR_TEMP_1
+
+script PewterCity_EventScript_Aide {
+	lock
+	setvar(VAR_AIDE_TRIGGER, 0)
+	call(PewterCity_EventScript_AideGiveExpShare)
+	release
+	end
+}
+
+script PewterCity_EventScript_AideTrigger1 {
+	lock
+	setvar(VAR_AIDE_TRIGGER, 1)
+	call(PewterCity_EventScript_AideGiveExpShare)
+	release
+	end
+}
+
+script PewterCity_EventScript_AideTrigger2 {
+	lock
+	setvar(VAR_AIDE_TRIGGER, 2)
+	call(PewterCity_EventScript_AideGiveExpShare)
+	release
+	end
+}
+
+script PewterCity_EventScript_AideTrigger3 {
+	lock
+	setvar(VAR_AIDE_TRIGGER, 3)
+	call(PewterCity_EventScript_AideGiveExpShare)
+	release
+	end
+}
+
+script PewterCity_EventScript_AideGiveExpShare {
+	textcolor(NPC_TEXT_COLOR_MALE)
+	if (var(VAR_AIDE_TRIGGER) > 0) {
+		applymovement(LOCALID_PEWTER_AIDE, moves(
+			walk_in_place_faster_down
+		))
+		waitmovement(0)
+	}
+	waitse
+	playse(SE_PIN)
+	applymovement(LOCALID_PEWTER_AIDE, moves(
+		emote_exclamation_mark
+		delay_16 * 3
+	))
+	waitmovement(0)
+	msgbox("Oh, {PLAYER}{KUN}!")
+	closemessage
+	switch (var(VAR_AIDE_TRIGGER)) {
+		case 0:
+			delay(20)
+		case 1:
+			applymovement(LOCALID_PLAYER, moves(
+				walk_in_place_faster_up
+			))
+			waitmovement(0)
+		case 2:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				delay_4
+				walk_down
+			))
+			waitmovement(0)
+			applymovement(LOCALID_PLAYER, moves(
+				walk_in_place_faster_up
+			))
+			waitmovement(0)
+		case 3:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				delay_4
+				walk_down * 2
+			))
+			waitmovement(0)
+			applymovement(LOCALID_PLAYER, moves(
+				walk_in_place_faster_up
+			))
+			waitmovement(0)
+	}
+	msgbox("I'm glad I caught up to you.
+			Congrats on your first league win!
+			
+			I'm PROF. OAK's AIDE.
+
+			I've been tasked with delivering
+			something to you, so here you go!")
+	checkitemspace(ITEM_EXP_SHARE)
+	if (var(VAR_RESULT) == FALSE) {
+		msgbox("Hmm\.
+				You don't have enough space.
+				
+				Could you come back after you've
+				freed up your BAG?")
+		closemessage
+		switch (var(VAR_AIDE_TRIGGER)) {
+			case 2:
+				applymovement(LOCALID_PEWTER_AIDE, moves(
+					walk_up
+					face_right
+				))
+				waitmovement(0)
+			case 3:
+				applymovement(LOCALID_PEWTER_AIDE, moves(
+					walk_up * 2
+					face_right
+				))
+				waitmovement(0)
+		}
+		applymovement(LOCALID_PLAYER, moves(
+			walk_left
+		))
+		waitmovement(0)
+		return
+	}
+	giveitem_msg(PewterCity_Text_ReceivedExpShareFromAide, ITEM_EXP_SHARE)
+	call(EventScript_RestorePrevTextColor)
+	msgbox("EXP. SHARE is an item to be held
+			by a POK\eMON.
+			
+			POK\eMON holding it will allow it
+			to gain experience without being
+			sent out in battle.
+
+			We're working on upgrading it soon,
+			in fact!
+			
+			Well, I must be going back to
+			the LAB.
+			Bye bye!")
+	closemessage
+	switch (var(VAR_AIDE_TRIGGER)) {
+		case 0:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				walk_down
+				walk_left * 9
+			))
+		case 1:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				walk_left
+				walk_down
+				walk_left * 8
+			))
+		case 2:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				walk_left * 9
+			))
+		case 3:
+			applymovement(LOCALID_PEWTER_AIDE, moves(
+				walk_left * 9
+			))
+	}
+	waitmovement(0)
+	delay(30)
+	textcolor(NPC_TEXT_COLOR_NEUTRAL)
+	msgbox("There's a letter attached…
+	
+			Dear {PLAYER},
+			
+			I have a feeling you'll need this
+			for your journey.
+			
+			After all, my beloved challenger
+			here needs the POK\eMON she can
+			possibly get and battle with!
+			
+			Remember, I'll always cheer for
+			you! Don't ever give up!
+			
+			From Mom")
+	closemessage
+	removeobject(LOCALID_PEWTER_AIDE)
+	setvar(VAR_MAP_SCENE_PEWTER_CITY, 2)
+	return
+}
+
+text PewterCity_Text_ReceivedExpShareFromAide {
+	"{PLAYER} received the EXP. SHARE\n"
+	"from the AIDE."
+}

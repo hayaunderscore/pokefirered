@@ -669,6 +669,9 @@ static const u8 sOakSpeech_Text_CaraNameReaction[] = _("Teehee!\nYou can't use t
 static const u8 sOakSpeech_Text_GiselleNameReaction[] = _("Ah ah!\nThat's MY perfect name.$");
 static const u8 sOakSpeech_Text_EllenNameReaction[] = _("A perfect name…\n…for a cunning witch like you.$");
 static const u8 sOakSpeech_Text_GoldNameReaction[] = _("Begging for MT. SILVER much?$");
+static const u8 sOakSpeech_Text_CeliaNameReaction[] = _("Are you stupid?$");
+static const u8 sOakSpeech_Text_ClaireNameReaction[] = _("gooby$");
+static const u8 sOakSpeech_Text_BlanchNameReaction[] = _("??? ??? ???$");
 
 static const struct {
 	u8 name[PLAYER_NAME_LENGTH + 1];
@@ -688,6 +691,9 @@ static const struct {
 	{_("GISELLE"), sOakSpeech_Text_GiselleNameReaction, FALSE},
 	{_("ELLEN"), sOakSpeech_Text_EllenNameReaction, TRUE},
 	{_("GOLD"), sOakSpeech_Text_GoldNameReaction, TRUE},
+	{_("CELIA"), sOakSpeech_Text_CeliaNameReaction, TRUE},
+	{_("CLAIRE"), sOakSpeech_Text_ClaireNameReaction, TRUE},
+	{_("BLANCH"), sOakSpeech_Text_BlanchNameReaction, FALSE},
 };
 
 enum

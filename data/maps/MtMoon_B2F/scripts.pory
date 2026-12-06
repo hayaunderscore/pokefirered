@@ -19,11 +19,15 @@ script MtMoon_B2F_OnTransition {
 
 	clearflag(FLAG_HIDE_ABBY_IN_MT_MOON)
 	setflag(FLAG_HIDE_MIGUEL_IN_MT_MOON)
+	setvar(VAR_TEMP_0, 1)
+	if (var(VAR_MAP_SCENE_LUCKY_EGG_EVENT) > 0) {
+		setvar(VAR_TEMP_0, 2)
+	}
 }
 
-script MtMoon_B2F_Abby {
-	lockall
-	faceplayer
+script MtMoon_B2F_AbbyEncounter {
+	setvar(VAR_LAST_TALKED, LOCALID_ABBY)
+	textcolor(NPC_TEXT_COLOR_FEMALE)
 	fadenewbgm(MUS_DUMMY)
 	setweather(WEATHER_SHADE)
 	doweather
@@ -31,16 +35,14 @@ script MtMoon_B2F_Abby {
 	msgbox("\.
 
 			TRYING THIS PATH AGAIN?
-
-			AREN'T YOU GETTING TIRED OF
-			DOING THIS OVER AND OVER?
+			HOW QUAINT!
 
 			REGARDLESS, {COLOR BLUE}I'M {COLOR RED}NOT ONE TO JUDGE.")
 	giveitem(ITEM_LUCKY_EGG)
 	msgbox("\.USE IT WISELY.")
 	closemessage
 	applymovement(LOCALID_PLAYER, moves(
-		walk_in_place_down
+		walk_in_place_faster_down
 	))
 	applymovement(LOCALID_ABBY, moves(
 		walk_down
@@ -55,6 +57,28 @@ script MtMoon_B2F_Abby {
 	// Obviously, why would you do this multiple times LMAO
 	setflag(FLAG_CANNOT_TRY_LUCKY_EGG_ON_MT_MOON)
 	setvar(VAR_MAP_SCENE_LUCKY_EGG_EVENT, 1)
+	setvar(VAR_TEMP_0, 2)
+	return
+}
+
+script MtMoon_B2F_Abby {
+	lockall
+	faceplayer
+	call(MtMoon_B2F_AbbyEncounter)
+	releaseall
+	end
+}
+
+script MtMoon_B2F_AbbyTrigger {
+	lockall
+	applymovement(LOCALID_PLAYER, moves(
+		walk_in_place_faster_right
+	))
+	applymovement(LOCALID_ABBY, moves(
+		walk_in_place_faster_left
+	))
+	waitmovement(0)
+	call(MtMoon_B2F_AbbyEncounter)
 	releaseall
 	end
 }
