@@ -26,6 +26,12 @@ No outside knowledge is needed for this hack!!
 
 # Credits
 
+- Vicki (support)
+- Claire (pokemon sprites, move animations, tech advice)
+- Nullrot (trainer sprites)
+- Emily (writing advice)
+- ~~Abby~~ Ava (support)
+
 - [Fire Red Overworld Sprite Resource](https://www.pokecommunity.com/threads/fire-red-overworld-sprite-resource.407124/)
 - [Allistair's FRLG Style overworld tilesets](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Tilesets/Other%20Tilesets/Ewraz%20Collected%20Tilesets)
 - [aveontrainer](https://www.deviantart.com/aveontrainer) (school tilesets)
@@ -33,8 +39,7 @@ No outside knowledge is needed for this hack!!
 - hyo (trainer sprites)
 - muzyun (trainer sprites)
 - Kasen (trainer sprites)
-- Vicki (support)
-- Claire (pokemon sprites, move animations, tech advice)
-- Nullrot (trainer sprites)
-- Emily (writing advice)
+- Poffin_Case (ow sprites)
 - MezmerKaiser (various music)
+
+HAPPY PLAYING !
